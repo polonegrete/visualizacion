@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Data Centers: del campo de nube al campo de IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2EFE7;--ink:#152A2E;--mut:#5b6a6c;--card:#fff;--nube:#3F6CD0;--ia:#FF5B35;--obra:#8A62D3;--nohiper:#A7ADA9;--line:#d9d5c9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#152A2E;--ink:#F2EFE7;--mut:#a9b7b8;--card:#1d383d;--line:#2e4a4f;--obra:#a98af0}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{margin:0;background:var(--bg);background-image:radial-gradient(var(--line) 1px,transparent 1.2px);background-size:22px 22px;color:var(--ink);font:18px/1.55 Inter,system-ui,-apple-system,sans-serif}
+nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:10px 16px;justify-content:center}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:21}
+nav a{color:var(--mut);text-decoration:none;font-size:13px;font-weight:600;padding:6px 14px;border-radius:99px;white-space:nowrap;border:1px solid transparent;transition:all .2s}
+nav a:hover,nav a.on{background:var(--ink);color:var(--bg)}
+main{display:grid;grid-template-columns:minmax(300px,38%) 1fr;padding-top:52px}
+.txt{padding:0 24px}
+.step{min-height:85vh;display:flex;flex-direction:column;justify-content:center;opacity:.3;transition:opacity .4s}.step>*{max-width:48ch}.step.act>h1,.step.act>h2{margin-top:0}.step.act{filter:none}
+.step.act{opacity:1}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ia);font-weight:700;margin:0 0 10px}
+h1{font-size:clamp(34px,4.6vw,54px);line-height:1.05;letter-spacing:-.03em;font-weight:800;margin:0 0 14px}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0 0 12px;font-weight:800}
+.step p{margin:0 0 10px;max-width:46ch}.step b{font-weight:800}.step p b{font-size:1.12em}.fact{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ia);padding:10px 14px;border-radius:10px;font-size:16px;box-shadow:0 4px 14px #152a2e14}h2 b{color:var(--ia)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;border:1.5px solid var(--ink);margin-bottom:10px}
+.tag.pend{border-style:dashed;color:#b8860b;border-color:#b8860b}
+.more{background:var(--ink);border:0;color:var(--bg);border-radius:99px;padding:9px 16px;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;width:max-content}
+.more:hover{background:var(--nube);color:#fff}
+.fieldwrap{position:sticky;top:52px;height:calc(100vh - 52px);padding:12px 16px 12px 0;display:flex;flex-direction:column}
+.hud{display:flex;align-items:baseline;gap:14px;padding-bottom:2px}
+#cnt{font-size:clamp(40px,5.4vw,68px);letter-spacing:-.03em;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+#yr{font-size:20px;font-weight:700;color:var(--mut)}
+#sub{font-size:13px;color:var(--mut);margin-left:auto;text-align:right}
+.stage{flex:1;display:flex;flex-direction:column;position:relative;border:2px solid #152A2E;border-radius:18px;box-shadow:0 10px 30px #152a2e26;overflow:hidden;min-height:0;margin-top:10px}#land{height:24%;flex:none}#land svg{width:100%;height:100%;display:block}#field{flex:1;display:flex;flex-wrap:wrap;align-content:flex-end;overflow:hidden;padding:6px;position:relative;background:#AFC48E;transition:background .8s;border-top:2px solid #152A2E}.haze{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(#3F4548 0 6px,transparent 6px 22px);transition:opacity .8s;opacity:0}#field svg.ring{border-radius:50%;animation:pop .5s ease-out forwards,ring 1.8s .6s infinite}@keyframes ring{0%{box-shadow:0 0 0 0 #FF5B3599}100%{box-shadow:0 0 0 22px #FF5B3500}}.imp{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 0;font-size:12px}.imp small{width:100%;color:var(--mut);font-weight:600}.ic{display:flex;gap:6px;align-items:center}.ic span{display:flex;flex-direction:column;line-height:1.2}.ic em{font-style:normal;color:#C79238;font-weight:700}
+#field svg{flex:none;cursor:pointer;opacity:0;transform:translateY(8px) scale(.6);animation:pop .5s ease-out forwards;transition:filter .15s}
+#field svg:hover{filter:brightness(1.45) drop-shadow(0 0 3px currentColor)}
+@keyframes pop{to{opacity:1;transform:none}}
+.b{color:var(--nube)}.a{color:var(--ia)}.p{color:var(--obra)}.m{color:var(--nohiper)}.mf{color:#5E88A8}.q{color:var(--mut)}
+.blink{animation:blink 1.6s ease-in-out infinite !important}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.big{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:min(30vh,160px);font-weight:800;color:var(--mut);opacity:.5;pointer-events:none}
+.huella{position:absolute;right:0;bottom:0;display:flex;gap:10px}
+.huella div{width:52px;height:52px;border:2px dashed #b8860b;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:24px}
+.legend{display:flex;flex-wrap:wrap;gap:6px;font-size:12.5px;padding-top:10px}.legend span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px 11px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.legend b{font-weight:600}
+aside{position:fixed;top:0;right:0;bottom:0;width:min(380px,92vw);background:var(--card);border-left:1px solid var(--line);box-shadow:-12px 0 40px #152a2e30;z-index:30;padding:64px 22px 22px;transform:translateX(105%);transition:transform .35s;overflow:auto}
+aside.open{transform:none}
+aside h3{margin:0 0 4px;font-size:22px}
+aside .x{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:16px;font-size:22px;background:none;border:0;color:var(--ink);cursor:pointer}
+aside dl{margin:14px 0 0}aside dt{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--mut);margin-top:12px}aside dd{margin:2px 0 0}
+aside a{color:var(--nube);word-break:break-all}
+foot{display:block;padding:30px 24px 50px;font-size:13px;color:var(--mut);max-width:70ch}
+@media(max-width:760px){main{grid-template-columns:1fr}.fieldwrap{order:-1;height:48vh;padding:8px 14px}.txt{padding:0 18px}.step{min-height:60vh}#sub{display:none}}
+@media(prefers-reduced-motion:reduce){#field svg{animation-duration:.01s}.blink{animation:none !important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="s" viewBox="0.8 0.7 8.4 9.3" preserveAspectRatio="none"><ellipse cx="5" cy="9.3" rx="4.6" ry=".7" fill="#6D8C54" opacity=".7"/><rect x="6" y="0.8" width="2" height="1.7" fill="currentColor" stroke="#152A2E" stroke-width=".35"/><rect x="1" y="2.5" width="8" height="6.5" rx=".6" fill="currentColor" stroke="#152A2E" stroke-width=".4"/><rect x="2.4" y="4" width="1.6" height="1.1" fill="#CFE0FF"/><rect x="5.2" y="4" width="1.6" height="1.1" fill="#CFE0FF"/><rect x="2.4" y="6.2" width="1.6" height="1.1" fill="#CFE0FF"/><rect x="5.2" y="6.2" width="1.6" height="1.1" fill="#CFE0FF"/></symbol>
+<symbol id="i" viewBox="1.6 0 6.8 10" preserveAspectRatio="none"><ellipse cx="5" cy="9.3" rx="5" ry=".7" fill="#F0B429" opacity=".8"/><rect x="5" y="0.2" width="2.2" height="1.4" fill="currentColor" stroke="#152A2E" stroke-width=".35"/><rect x="2.4" y="1.4" width="5.2" height="7.8" rx=".4" fill="currentColor" stroke="#152A2E" stroke-width=".4"/><path d="M3.4 2.6h1.2v1H3.4zM5.4 2.6h1.2v1H5.4zM3.4 4.6h1.2v1H3.4zM5.4 4.6h1.2v1H5.4zM3.4 6.6h1.2v1H3.4zM5.4 6.6h1.2v1H5.4z" fill="#F0B429"/></symbol><symbol id="f" viewBox="0 0 10 10"><ellipse cx="5" cy="9.3" rx="4.6" ry=".7" fill="#6D8C54" opacity=".7"/><rect x="1" y="5.4" width="8" height="3.6" rx=".4" fill="currentColor" stroke="#152A2E" stroke-width=".4"/><rect x="2" y="4.2" width="2" height="1.2" fill="currentColor" stroke="#152A2E" stroke-width=".35"/><path d="M2.4 6.6h1.4v.8H2.4zM5 6.6h1.4v.8H5z" fill="#CFE0FF"/></symbol><symbol id="g" viewBox="0 0 10 10"><ellipse cx="5" cy="9.3" rx="4" ry=".7" fill="#6D8C54" opacity=".5"/><rect x="2.4" y="5" width="5.2" height="4" fill="currentColor" stroke="#152A2E" stroke-width=".35" opacity=".7"/></symbol><symbol id="o" viewBox="0 0 10 10"><path d="M.6 2.4V9.4M9.4 2.4V9.4" stroke="currentColor" stroke-width=".7"/><rect x="1" y="2.5" width="8" height="6.5" rx=".6" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="1.6 1"/><rect x="6" y="0.8" width="2" height="1.7" fill="none" stroke="currentColor" stroke-width=".8"/></symbol>
+<symbol id="u" viewBox="0 0 10 10"><rect x="1" y="2.5" width="8" height="6.5" rx=".6" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="1.6 1"/><text x="5" y="7.6" font-size="5.5" text-anchor="middle" fill="currentColor" font-weight="700">?</text></symbol>
+</defs></svg>
+<nav id="nav"></nav>
+<main><div class="txt" id="txt"></div>
+<div class="fieldwrap"><div class="hud"><span id="cnt">1</span><span id="yr"></span><span id="sub"></span></div>
+<div class="stage"><div id="land"></div><div id="field"></div><div class="haze" id="haze"></div></div><div class="imp" id="imp"></div>
+<div class="legend"><span><i style="background:var(--nube)"></i>Nube</span><span><i style="background:var(--ia)"></i>Inteligencia artificial</span><span><i style="border:2px dashed var(--obra)"></i>En construcción</span><span><i style="background:var(--nohiper)"></i>Otros centros</span><span><b>1 edificio = 1 centro</b></span></div></div></main>
+<foot>Datos: Synergy Research Group (vía DCD, Data Center Knowledge y otros), Cloudscene/Statista. Los años con cifra se tomaron del CSV de la Entrega 1; las cifras de periodos distintos (Q3, fin de año, mitad de año) no son estrictamente comparables y Synergy revisa sus series. «Coral» es un valor derivado (conteo − 700), no una categoría del CSV. Cada edificio ocupa la misma celda: la cantidad se lee por repetición, no por tamaño. Huella: intensidades cualitativas, no mediciones; cifras: dato pendiente (IEA).</foot>
+<aside id="card"><button class="x" onclick="closeCard()" aria-label="Cerrar">×</button><div id="cardbody"></div></aside>
+<script>
+const R=(t,n,f,u)=>({t,n,f,u});
+const S=[
+{c:0,h:"Cada edificio es un centro de datos",p:"Son los lugares donde vive «la nube»: tus fotos, videos e inteligencia artificial. Aquí, <b>1 edificio = 1 centro</b> de datos gigante. Baja para ver cuántos hay.",op:1,y:"",sub:"Inicio"},
+{c:1,ey:"La era de la nube",h:"2017: <b>390</b> edificios",p:"Así empezaba la ciudad. Los edificios azules son centros de la nube.",op:390,y:"2017",sub:"Proyección a fin de año",r:R("Proyección a fin de año","Synergy proyectaba 390 al cierre de 2017.","DCD (cita Synergy)","https://www.datacenterdynamics.com/en/news/synergy-number-of-hyperscale-data-centers-reaches-390/")},
+{c:1,h:"2019: <b>504</b>",p:"Se cruza la marca de los <b>500</b>. Y ya había <b>151</b> más en construcción.",f:"Desde 2017 se sumaron unos <b>114</b> (cuenta aproximada: 504 − 390).",op:504,y:"2019",sub:"Tercer trimestre",r:R("Reportado","Cruza la marca de 500; otros 151 estaban en construcción.","Data Center Knowledge (cita Synergy)","https://www.datacenterknowledge.com/cloud/analysts-there-are-now-more-than-500-hyperscale-data-centers-in-the-world")},
+{c:1,h:"2021: <b>700</b>",p:"En solo <b>4 años</b> casi se duplicó. El paisaje ya se ve más ocupado.",f:"El número tardó <b>5 años</b> en duplicarse; la capacidad, <b>menos de 4</b>: los edificios son cada vez más grandes.",op:700,y:"2021",sub:"Tercer trimestre",r:R("Reportado","El número tardó 5 años en duplicarse; la capacidad, menos de 4.","Synergy Research Group","https://www.srgresearch.com/articles/as-hyperscale-data-center-capacity-doubles-in-under-four-years-the-us-still-accounts-for-half-of-the-total")},
+{c:2,ey:"El giro hacia la IA",h:"2022: <b>800+</b>",p:"A mitad de año ya había <b>más de 800</b>. Es la cifra más cercana que existe: no hay conteo de fin de año.",f:"EE.UU. tenía el <b>53%</b> de la capacidad.",op:800,y:"2022",sub:"Mitad de año · aproximado",r:R("Reportado, aproximado («más de 800»)","Synergy reporta «más de 800» al cierre del segundo trimestre de 2022; no es una cifra exacta ni de fin de año.","Synergy Research Group","https://www.srgresearch.com/articles/virginia-still-has-more-hyperscale-data-center-capacity-than-either-europe-or-china")},
+{c:2,h:"2023: <b>992</b>",p:"Aparecen las torres coral: son los edificios nuevos que llegan con la inteligencia artificial.",f:"<b>La mitad</b> está en Estados Unidos.",op:992,y:"2023",sub:"Fin de año",r:R("Reportado","Pasa de 1,000 a inicios de 2024. EE.UU. concentra la mitad.","Synergy Research Group","https://www.srgresearch.com/articles/hyperscale-data-centers-hit-the-thousand-mark-total-capacity-is-doubling-every-four-years")},
+{c:2,h:"2024: <b>1,136</b>",p:"Solo ese año abrieron <b>137</b> centros nuevos.",f:"EE.UU. tiene el <b>54%</b> de toda la capacidad.",op:1136,y:"2024",sub:"Fin de año",r:R("Reportado","137 nuevos en 2024; EE.UU. 54% de la capacidad. Otra nota citó 1,103: la serie se revisa.","Synergy Research Group","https://srgresearch.com/articles/hyperscale-data-center-count-hits-1136-average-size-increases-us-accounts-for-54-of-total-capacity")},
+{c:2,h:"2025: <b>1,297</b>",p:"Casi el <b>triple</b> que en 2018. Mira cómo cambió el paisaje: menos árboles, menos río, más neblina.",op:1297,y:"2025",sub:"Tercer trimestre",r:R("Reportado","Casi el triple que a inicios de 2018.","Synergy Research Group","https://techinsights.com/ko/node/61572")},
+{c:3,ey:"Lo que viene",h:"<b>770</b> más en construcción",p:"Los edificios morados con andamios todavía no existen: están en obra. Se esperan de <b>130 a 140</b> nuevos cada año.",f:"En 2022 había <b>314</b> en construcción: ahora hay <b>770</b>.",op:1297,pipe:770,y:"2026",sub:"En construcción",r:R("Reportado","Centros planeados o en construcción (3er trimestre 2025). En marzo de 2022 eran 314.","Synergy (vía CB Insights)","https://www.cbinsights.com/company/synergy-1")},
+{c:4,ey:"El costo ambiental",h:"Cada edificio deja huella",p:"Gasta energía, agua y terreno, y genera emisiones. Todavía no tengo las cifras (vienen de la IEA), así que no las invento.",op:1297,y:"2025",sub:"Cifras pendientes"},
+{c:5,ey:"Para ponerlo en perspectiva",h:"Hay ~<b>12,000</b> centros en el mundo",p:"Aquí <b>1 edificio = 10 centros</b>. Los gigantes son solo <b>≈11%</b>.",f:"Casi la mitad (<b>5,427</b>) está en EE.UU.",zoom:1,y:"2025",sub:"Cifra aproximada",r:R("Aproximado","«Cerca de 12,000» a nivel mundial; EE.UU. 5,427. Cada base de datos cuenta distinto.","Cloudscene / Statista (vía Cargoson)","https://www.cargoson.com/en/blog/number-of-data-centers-by-country")}
+];
+const CH=["Inicio","Nube","IA","Lo que viene","Huella","Total"];
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString("en-US");
+$("nav").innerHTML=CH.map((c,i)=>`<a href="#c${i}">${c}</a>`).join("");
+let seen={};
+$("txt").innerHTML=S.map((s,i)=>{const id=(!seen[s.c]&&(seen[s.c]=1))?` id="c${s.c}"`:"";
+return `<section class="step"${id} data-i="${i}">${s.ey?`<p class="eyebrow">${s.ey}</p>`:""}${i?`<h2>${s.h}</h2>`:`<h1>${s.h}</h1>`}<p>${s.p}</p>${s.f?`<p class="fact">💡 ${s.f}</p>`:""}${s.r?`<button class="more" onclick="openCard(${i})">Ver detalle y fuente</button>`:""}${i==0?`<p style="margin-top:20px;color:var(--mut)">↓ Haz scroll</p>`:""}</section>`}).join("")+"";
+const ENV=[0,1,1,2,2,3,3,3,3,3,3],LV=[0,0,0,0,0,1,1,2,2,2,2];
+const SKY=["#D6E8E4","#D6E8E4","#CDD3CC","#B3B6B4"],GR=["#AFC48E","#B2BB8C","#ACA78A","#96897B"],RV=[16,12,7,3],TR=[10,7,4,1];
+function land(e){let t="";for(let k=0;k<TR[e];k++)t+=`<path d="M${20+k*38} 62l6-16 6 16z" fill="#6D8C54" stroke="#152A2E" stroke-width="1"/>`;
+$("land").innerHTML=`<svg viewBox="0 0 400 90" preserveAspectRatio="none"><rect width="400" height="90" fill="${SKY[e]}"/><circle cx="360" cy="20" r="9" fill="#F0B429"/>${t}<rect y="62" width="400" height="28" fill="${GR[e]}"/><rect y="${76-RV[e]/2}" width="400" height="${RV[e]}" fill="#18A7B5"/></svg>`;F.style.background=GR[e];$("haze").style.opacity=[0,0,.18,.32][e]}
+const IC=[["Energía","#F0B429","M13 2L5 13h5l-1 7 8-11h-5z"],["Agua","#18A7B5","M12 3C9 8 6 11 6 14a6 6 0 0012 0c0-3-3-6-6-11z"],["Tierra","#6D8C54","M3 19l6-9 4 5 3-4 5 8z"],["Emisiones","#3F4548","M7 18a4 4 0 010-8 5 5 0 019-1 4 4 0 012 9z"]],LN=["leve","medio","alto"];
+function impact(i){const L=LV[i];$("imp").innerHTML="<small>Su huella (por ahora solo ilustrativa)</small>"+IC.map(([n,c,d])=>{const z=26+Math.max(L,0)*6,bd=L<0?"2px dashed #C79238":(1+L)+"px solid "+c,bg=c+(L<0?"11":["22","44","66"][L]);return `<div class="ic"><svg width="${z}" height="${z}" viewBox="0 0 24 24" style="border:${bd};border-radius:6px;background:${bg}"><path d="${d}" fill="${c}" stroke="#152A2E" stroke-width=".8"/></svg><span><b>${n}</b>${L<0?" · sin dato":" · "+LN[L]}</span></div>`}).join("")}
+const F=$("field");let cur=-1,tw=null;
+function cell(cls,sym,i,k){return `<svg class="${cls}${k?" blink":""}" data-i="${i}" style="animation-delay:${Math.min(i%80,80)*9}ms"><use href="#${sym}"/></svg>`}
+function render(i){const s=S[i];cur=i;let h="",N=0,sz;
+ if(s.zoom){const t=1200,a=130;N=t;for(let k=0;k<t;k++)h+=k<a?cell("b","s",i,0):cell("m","g",i,0);}
+ else if(s.mini){N=60;for(let k=0;k<s.mini;k++)h+=cell("mf","f",i,0);}
+ else if(s.unk){N=1;h=`<div class="big">?</div>`+cell("q","u",i,0);}
+ else{const op=s.op,ai=Math.max(0,op-700),pipe=s.pipe||0;N=op+pipe;
+  for(let k=0;k<op;k++)h+=i==0?cell("a ring","i",i,0):(k<ai?cell("a","i",i,0):cell("b","s",i,0));
+  for(let k=0;k<pipe;k++)h+=cell("p","o",i,0);}
+ const W=F.clientWidth,H=F.clientHeight-10;
+ if(s.mini||s.unk)sz=Math.min(80,H/2);else if(S[i].op==1)sz=Math.min(72,H*0.35);else sz=Math.max(4,Math.floor(Math.sqrt(W*H*0.92/N)));
+ F.innerHTML=h;F.style.justifyContent=i==0?"center":"flex-start";F.style.alignContent=i==0?"center":"flex-end";
+ F.querySelectorAll("svg").forEach(e=>{e.style.width=e.style.height=sz+"px"});
+ land(ENV[i]);impact(i);$("yr").textContent=s.y;$("sub").textContent=s.sub||"";
+ const to=s.zoom?12000:s.mini?0:s.unk?0:s.op,from=+$("cnt").dataset.v||0;$("cnt").dataset.v=to;
+ clearInterval(tw);const t0=performance.now();tw=setInterval(()=>{const p=Math.min(1,(performance.now()-t0)/700);$("cnt").textContent=s.unk?"?":s.mini?"—":fmt(Math.round(from+(to-from)*p));if(p==1)clearInterval(tw)},30);
+ if(s.pipe)$("cnt").title="1,297 operativos + 770 en construcción";
+}
+function openCard(i){const s=S[i];if(!s.r)return;const r=s.r;
+ $("cardbody").innerHTML=`<p class="eyebrow">${s.y} · ${s.sub}</p><h3>${s.h.includes(":")?s.h:s.h+(s.c==2||s.c==3?" centros":"")}</h3><dl><dt>Tipo de dato</dt><dd>${r.t}</dd><dt>Qué significa</dt><dd>${r.n}</dd><dt>Fuente</dt><dd>${r.f}</dd><dt>Enlace</dt><dd><a href="${r.u}" target="_blank" rel="noopener">${r.u}</a></dd><dt>Huella ambiental</dt><dd><b style="color:#C79238">dato pendiente (IEA)</b></dd></dl>`;
+ $("card").classList.add("open")}
+function closeCard(){$("card").classList.remove("open")}
+F.addEventListener("click",e=>{const v=e.target.closest("svg");if(v)openCard(+v.dataset.i)});
+document.addEventListener("keydown",e=>{if(e.key=="Escape")closeCard()});
+const steps=[...document.querySelectorAll(".step")];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const i=+e.target.dataset.i;steps.forEach(x=>x.classList.toggle("act",x==e.target));document.querySelectorAll("nav a").forEach((a,k)=>a.classList.toggle("on",k==S[i].c));if(i!=cur)render(i)}})},{rootMargin:"-45% 0px -45% 0px"});
+steps.forEach(s=>io.observe(s));
+let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>render(cur),200)});
+render(0);steps[0].classList.add("act");
+</script></body></html>
